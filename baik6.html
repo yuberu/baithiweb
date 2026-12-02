@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K6: Xử Lý Sự Kiện Bàn Phím</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .guide-banner {
+            width: 100%;
+            max-width: 540px;
+            margin-top: 24px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px 24px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            z-index: 20;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 1.45rem;
+            margin-bottom: 6px;
+        }
+
+        p {
+            color: var(--muted-color);
+            font-size: 0.95rem;
+        }
+
+        kbd {
+            display: inline-block;
+            padding: 2px 7px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .movable-box {
+            position: fixed;
+            left: calc(50% - 110px);
+            top: 260px;
+            width: 220px;
+            height: 120px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: top 0.12s ease-out;
+            z-index: 10;
+        }
+
+        .box-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .box-status {
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.85rem;
+            background-color: rgba(255, 255, 255, 0.18);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <header class="guide-banner">
+        <span class="badge">Bài tập K6</span>
+        <h1>Xử Lý Sự Kiện Bàn Phím</h1>
+        <p>Nhấn phím <kbd>↑</kbd> (Mũi tên Lên) hoặc <kbd>↓</kbd> (Mũi tên Xuống) để dịch chuyển khối bên dưới.</p>
+    </header>
+
+    <div class="movable-box" id="movableBox">
+        <span class="box-title">⌨️ Khối Di Chuyển</span>
+        <span class="box-status" id="posStatus">Vị trí Y: 260px</span>
+    </div>
+
+    <script>
+        const movableBox = document.getElementById('movableBox');
+        const posStatus = document.getElementById('posStatus');
+
+        let currentTop = 260;
+        const STEP = 25; // Khoảng cách dịch chuyển mỗi lần nhấn phím (px)
+
+        function handleKeyDown(event) {
+            if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+                event.preventDefault(); // Ngăn trang cuộn mặc định
+
+                const minTop = 150; // Giữ khoảng cách an toàn dưới khung hướng dẫn
+                const maxTop = window.innerHeight - movableBox.offsetHeight - 16;
+
+                if (event.key === 'ArrowUp') {
+                    currentTop = Math.max(minTop, currentTop - STEP);
+                    posStatus.textContent = `↑ Lên | Y: ${currentTop}px`;
+                } else if (event.key === 'ArrowDown') {
+                    currentTop = Math.min(maxTop, currentTop + STEP);
+                    posStatus.textContent = `↓ Xuống | Y: ${currentTop}px`;
+                }
+
+                movableBox.style.top = `${currentTop}px`;
+            }
+        }
+
+        document.addEventListener('keydown', handleKeyDown);
+    </script>
+</body>
+</html>

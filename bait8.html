@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T8: Tạo bảng cửu chương</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --row-bg: #f8fafc;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted-color);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            width: 110px;
+            padding: 10px 12px;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent-color);
+            background-color: #ffffff;
+        }
+
+        button {
+            flex: 1;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        #multiplicationTable {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .table-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--row-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .table-row span:last-child {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <span class="badge">Bài tập T8</span>
+        <h1>Tạo bảng cửu chương</h1>
+        <p>Hiển thị bảng cửu chương (mặc định là số <strong>7</strong>) trong thẻ <code>&lt;div&gt;</code> bằng vòng lặp.</p>
+
+        <div class="controls">
+            <input type="number" id="numInput" value="7" min="1" max="100">
+            <button type="button" id="renderBtn">Tạo bảng cửu chương</button>
+        </div>
+
+        <div id="multiplicationTable"></div>
+    </main>
+
+    <script>
+        const numInput = document.getElementById('numInput');
+        const renderBtn = document.getElementById('renderBtn');
+        const tableContainer = document.getElementById('multiplicationTable');
+
+        function renderMultiplicationTable(number) {
+            const target = Number.isFinite(number) && number !== 0 ? number : 7;
+            tableContainer.innerHTML = '';
+
+            for (let i = 1; i <= 10; i++) {
+                const row = document.createElement('div');
+                row.className = 'table-row';
+                row.innerHTML = `<span>${target} &times; ${i}</span><span>= ${target * i}</span>`;
+                tableContainer.appendChild(row);
+            }
+        }
+
+        renderBtn.addEventListener('click', () => {
+            renderMultiplicationTable(parseInt(numInput.value, 10));
+        });
+
+        numInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                renderMultiplicationTable(parseInt(numInput.value, 10));
+            }
+        });
+
+        // Hiển thị mặc định bảng cửu chương số 7 khi tải trang
+        renderMultiplicationTable(7);
+    </script>
+</body>
+</html>

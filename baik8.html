@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K8: Tính Chỉ Số BMI và Phân Loại</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --under-bg: #e0f2fe;
+            --under-text: #0369a1;
+            --normal-bg: #dcfce7;
+            --normal-text: #166534;
+            --over-bg: #fef3c7;
+            --over-text: #92400e;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted-color);
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent-color);
+            background-color: #ffffff;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 6px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result-box {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--muted-color);
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .result-box.underweight {
+            background-color: var(--under-bg);
+            color: var(--under-text);
+            border-color: #7dd3fc;
+        }
+
+        .result-box.normal {
+            background-color: var(--normal-bg);
+            color: var(--normal-text);
+            border-color: #86efac;
+        }
+
+        .result-box.overweight {
+            background-color: var(--over-bg);
+            color: var(--over-text);
+            border-color: #fde68a;
+        }
+
+        .result-box.error {
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border-color: #fca5a5;
+        }
+
+        .bmi-score {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="header">
+            <span class="badge">Bài tập K8</span>
+            <h1>Tính Chỉ Số BMI và Phân Loại</h1>
+            <p class="subtitle">Nhập cân nặng (kg) và chiều cao (m) để tính BMI.</p>
+        </div>
+
+        <form id="bmiForm">
+            <div class="form-group">
+                <label for="weightInput">Cân nặng (kg)</label>
+                <input type="number" id="weightInput" placeholder="VD: 60" min="1" max="500" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="heightInput">Chiều cao (m)</label>
+                <input type="number" id="heightInput" placeholder="VD: 1.70" min="0.3" max="3" step="0.01" required>
+            </div>
+
+            <button type="submit">Tính BMI</button>
+        </form>
+
+        <div class="result-box" id="resultBox">Kết quả BMI và phân loại sẽ hiển thị tại đây</div>
+    </main>
+
+    <script>
+        const bmiForm = document.getElementById('bmiForm');
+        const weightInput = document.getElementById('weightInput');
+        const heightInput = document.getElementById('heightInput');
+        const resultBox = document.getElementById('resultBox');
+
+        function calculateAndClassifyBMI(weight, height) {
+            const bmi = weight / (height * height);
+            let category = '';
+            let cssClass = '';
+
+            if (bmi < 18.5) {
+                category = 'Thiếu cân';
+                cssClass = 'underweight';
+            } else if (bmi < 25) {
+                category = 'Bình thường';
+                cssClass = 'normal';
+            } else {
+                category = 'Thừa cân';
+                cssClass = 'overweight';
+            }
+
+            return {
+                bmi: bmi.toFixed(2),
+                category,
+                cssClass
+            };
+        }
+
+        bmiForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const weight = parseFloat(weightInput.value);
+            const height = parseFloat(heightInput.value);
+
+            resultBox.classList.remove('underweight', 'normal', 'overweight', 'error');
+
+            if (!Number.isFinite(weight) || !Number.isFinite(height) || weight <= 0 || height <= 0) {
+                resultBox.textContent = 'Vui lòng nhập cân nặng (kg) và chiều cao (m) hợp lệ lớn hơn 0!';
+                resultBox.classList.add('error');
+                return;
+            }
+
+            const { bmi, category, cssClass } = calculateAndClassifyBMI(weight, height);
+            resultBox.classList.add(cssClass);
+            resultBox.innerHTML = `
+                <span class="bmi-score">BMI: ${bmi}</span>
+                <span>Phân loại: ${category}</span>
+            `;
+        });
+    </script>
+</body>
+</html>

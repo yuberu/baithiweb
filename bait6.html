@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T6: Kiểm tra số chẵn/lẻ</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --even-bg: #dcfce7;
+            --even-text: #166534;
+            --odd-bg: #fef3c7;
+            --odd-text: #92400e;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted-color);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 12px 14px;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: border-color 0.2s ease;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent-color);
+            background-color: #ffffff;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .result-box {
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-color);
+            color: var(--muted-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .result-box.even {
+            background-color: var(--even-bg);
+            color: var(--even-text);
+            border-color: #86efac;
+        }
+
+        .result-box.odd {
+            background-color: var(--odd-bg);
+            color: var(--odd-text);
+            border-color: #fde68a;
+        }
+
+        .result-box.error {
+            background-color: var(--error-bg);
+            color: var(--error-text);
+            border-color: #fca5a5;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <span class="badge">Bài tập T6</span>
+        <h1>Kiểm tra số chẵn/lẻ</h1>
+        <p>Nhập một số nguyên bất kỳ và nhấn nút kiểm tra để xem kết quả.</p>
+
+        <div class="input-group">
+            <input type="number" id="numberInput" placeholder="Nhập một số (VD: 8)..." step="1">
+            <button type="button" id="checkBtn">Kiểm tra</button>
+        </div>
+
+        <div class="result-box" id="resultBox">Kết quả sẽ hiển thị tại đây</div>
+    </main>
+
+    <script>
+        const numberInput = document.getElementById('numberInput');
+        const checkBtn = document.getElementById('checkBtn');
+        const resultBox = document.getElementById('resultBox');
+
+        function checkEvenOdd() {
+            const rawValue = numberInput.value.trim();
+
+            resultBox.classList.remove('even', 'odd', 'error');
+
+            if (rawValue === '' || !Number.isInteger(Number(rawValue))) {
+                resultBox.textContent = 'Vui lòng nhập một số nguyên hợp lệ!';
+                resultBox.classList.add('error');
+                return;
+            }
+
+            const num = Number(rawValue);
+
+            if (num % 2 === 0) {
+                resultBox.textContent = `Số chẵn (${num} chia hết cho 2)`;
+                resultBox.classList.add('even');
+            } else {
+                resultBox.textContent = `Số lẻ (${num} không chia hết cho 2)`;
+                resultBox.classList.add('odd');
+            }
+        }
+
+        checkBtn.addEventListener('click', checkEvenOdd);
+
+        numberInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                checkEvenOdd();
+            }
+        });
+    </script>
+</body>
+</html>

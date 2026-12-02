@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ Bài Tập - Bài 38</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-container {
+            max-width: 960px;
+            margin: 35px auto;
+            padding: 30px;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        .student-info {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+        .student-info h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        .student-info p {
+            font-size: 1.05rem;
+            margin: 5px 0;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .menu-box {
+            background-color: var(--bg-body);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+        }
+        .menu-box h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        .menu-links {
+            list-style: none;
+            padding: 0;
+        }
+        .menu-links li {
+            margin-bottom: 10px;
+        }
+        .menu-links a {
+            display: block;
+            padding: 10px 14px;
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            text-decoration: none;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+        .menu-links a:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            transform: translateX(4px);
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-left">
+            <h1>🎓 Portfolio Bài Tập Web</h1>
+        </div>
+        <div class="theme-switch-wrapper">
+            <span id="theme-label">☀️ Chế độ Sáng</span>
+            <label class="theme-switch" for="theme-checkbox">
+                <input type="checkbox" id="theme-checkbox" />
+                <div class="slider round"></div>
+            </label>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <div class="student-info">
+            <h1>TÔ NHẬT DUY</h1>
+            <p><strong>Mã số sinh viên (MSSV):</strong> 241A010130 </p>
+            <p><strong>Ngành / Môn học:</strong> Công nghệ Thông tin — Lập trình Web</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Nhóm bài tập T4 - T8 -->
+            <div class="menu-box">
+                <h3>📂 Nhóm Bài Tập T4 - T8</h3>
+                <ul class="menu-links">
+                    <li><a href="bait4.html" target="_blank">🔗 Kết quả Bài tập T4</a></li>
+                    <li><a href="bait5.html" target="_blank">🔗 Kết quả Bài tập T5</a></li>
+                    <li><a href="bait6.html" target="_blank">🔗 Kết quả Bài tập T6</a></li>
+                    <li><a href="bait7.html" target="_blank">🔗 Kết quả Bài tập T7</a></li>
+                    <li><a href="bait8.html" target="_blank">🔗 Kết quả Bài tập T8</a></li>
+                </ul>
+            </div>
+
+            <!-- Nhóm bài tập K4 - K8 -->
+            <div class="menu-box">
+                <h3>📂 Nhóm Bài Tập K4 - K8</h3>
+                <ul class="menu-links">
+                    <li><a href="baik4.html" target="_blank">🔗 Kết quả Bài tập K4</a></li>
+                    <li><a href="baik5.html" target="_blank">🔗 Kết quả Bài tập K5</a></li>
+                    <li><a href="baik6.html" target="_blank">🔗 Kết quả Bài tập K6</a></li>
+                    <li><a href="baik7.html" target="_blank">🔗 Kết quả Bài tập K7</a></li>
+                    <li><a href="baik8.html" target="_blank">🔗 Kết quả Bài tập K8</a></li>
+                </ul>
+            </div>
+
+            <!-- Dự án tổng hợp & Bài tập 37 (Hình ảnh) -->
+            <div class="menu-box">
+                <h3>🚀 Dự Án Tổng Hợp</h3>
+                <ul class="menu-links"> 
+                    <li>
+                        <a href="#" onclick="openBt37Modal(event, 'image/bai37.png', 'Kết quả Bài tập 37')">
+                            🖼️ Kết quả Bài tập 37
+                        </a>
+                    </li>
+                    <li>
+                        <a href="index.html">
+                            🎬 <strong>Movie Discovery App</strong>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal hiển thị ảnh Bài tập 37 -->
+    <div id="bt37Modal" class="image-modal" onclick="closeBt37Modal()">
+        <span class="image-modal-close" onclick="closeBt37Modal()">&times;</span>
+        <img class="image-modal-content" id="bt37ModalImg" alt="Kết quả Bài tập 37">
+        <div id="bt37ModalCaption" class="image-modal-caption"></div>
+    </div>
+
+    <script>
+        // Xử lý Light/Dark Mode đồng bộ qua localStorage
+        const themeCheckbox = document.getElementById('theme-checkbox');
+        const themeLabel = document.getElementById('theme-label');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeCheckbox.checked = true;
+            themeLabel.textContent = '🌙 Chế độ Tối';
+        }
+
+        themeCheckbox.addEventListener('change', () => {
+            if (themeCheckbox.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+                themeLabel.textContent = '🌙 Chế độ Tối';
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+                themeLabel.textContent = '☀️ Chế độ Sáng';
+            }
+        });
+
+        // Xử lý mở/đóng Modal hình ảnh Bài tập 37
+        const bt37Modal = document.getElementById('bt37Modal');
+        const bt37ModalImg = document.getElementById('bt37ModalImg');
+        const bt37ModalCaption = document.getElementById('bt37ModalCaption');
+
+        function openBt37Modal(event, imgSrc, caption) {
+            event.preventDefault();
+            bt37Modal.style.display = 'flex';
+            bt37ModalImg.src = imgSrc;
+            bt37ModalCaption.textContent = caption;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBt37Modal() {
+            bt37Modal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && bt37Modal.style.display === 'flex') {
+                closeBt37Modal();
+            }
+        });
+    </script>
+</body>
+</html>

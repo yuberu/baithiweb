@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T4: Chuyển đổi Dark Mode</title>
+    <style>
+        /* Bảng màu mặc định (Light Mode) */
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Bảng màu khi <body> có class "dark" */
+        body.dark {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --muted-color: #94a3b8;
+            --border-color: #334155;
+            --accent-color: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: var(--muted-color);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .status {
+            margin-bottom: 24px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <span class="badge">Bài tập T4</span>
+        <h1>Chuyển đổi Dark Mode</h1>
+        <p>Nhấn nút bên dưới để sử dụng <code>classList.toggle("dark")</code> trên thẻ <code>&lt;body&gt;</code> và đổi giao diện Sáng / Tối.</p>
+
+        <div class="status" id="modeStatus">Chế độ hiện tại: Light Mode (Sáng)</div>
+
+        <button type="button" id="toggleDarkBtn">🌙 Bật / Tắt Dark Mode</button>
+    </main>
+
+    <script>
+        const toggleBtn = document.getElementById('toggleDarkBtn');
+        const modeStatus = document.getElementById('modeStatus');
+
+        function updateStatusText() {
+            const isDark = document.body.classList.contains('dark');
+            modeStatus.textContent = isDark
+                ? 'Chế độ hiện tại: Dark Mode (Tối)'
+                : 'Chế độ hiện tại: Light Mode (Sáng)';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            updateStatusText();
+        });
+    </script>
+</body>
+</html>

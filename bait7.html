@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập T7: Tính tổng mảng</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --result-bg: #eff6ff;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted-color);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .array-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .result-box {
+            background-color: var(--result-bg);
+            border: 1px solid #bfdbfe;
+            color: var(--accent-color);
+            border-radius: 10px;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <span class="badge">Bài tập T7</span>
+        <h1>Tính tổng mảng</h1>
+        <p>Khai báo mảng số và tính tổng các phần tử trong mảng bằng JavaScript.</p>
+
+        <div class="array-box" id="arrayDisplay"></div>
+        <div class="result-box" id="sumDisplay"></div>
+    </main>
+
+    <script>
+        const numbers = [1, 5, 10, 2];
+        const total = numbers.reduce((accumulator, currentValue) => accumulator + currentValue, 0);
+
+        document.getElementById('arrayDisplay').textContent = `Mảng: [${numbers.join(', ')}]`;
+        document.getElementById('sumDisplay').textContent = `Tổng các phần tử: ${total}`;
+    </script>
+</body>
+</html>

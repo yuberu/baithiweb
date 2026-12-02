@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K7: Hiệu Ứng Parallax Scrolling</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* Khu vực Parallax đầu trang */
+        .parallax-section {
+            position: relative;
+            height: 85vh;
+            min-height: 480px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: -15%;
+            left: 0;
+            width: 100%;
+            height: 130%;
+            background-image: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.65)),
+                              url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+            z-index: 1;
+        }
+
+        .parallax-bg.second {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.7)),
+                              url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            padding: 28px 32px;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: rgba(37, 99, 235, 0.85);
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+        }
+
+        /* Khối nội dung cuộn bình thường */
+        .content-section {
+            background-color: var(--card-bg);
+            padding: 70px 24px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .container h2 {
+            font-size: 1.7rem;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+        }
+
+        .container p {
+            color: var(--muted-color);
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+        }
+
+        .code-note {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--accent-color);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background-color: rgba(15, 23, 42, 0.88);
+            color: #f8fafc;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Vùng Parallax 1 -->
+    <section class="parallax-section">
+        <div class="parallax-bg" data-speed="0.45"></div>
+        <div class="hero-content">
+            <span class="badge">Bài tập K7</span>
+            <h1>Hiệu Ứng Parallax Scrolling</h1>
+            <p>Cuộn trang xuống để quan sát ảnh nền di chuyển chậm hơn lớp nội dung phía trước, tạo chiều sâu không gian (thị sai).</p>
+        </div>
+    </section>
+
+    <!-- Nội dung văn bản ở giữa -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Cơ chế hoạt động của Parallax bằng JavaScript</h2>
+            <p>
+                Khi người dùng cuộn trang (<code>window.scrollY</code>), lớp nội dung thông thường dịch chuyển theo đúng tốc độ cuộn (hệ số 1.0). Trong khi đó, JavaScript tính toán khoảng cách tương đối của từng khung hình so với khung nhìn và dịch chuyển ảnh nền bằng <code>transform: translate3d(0, offset, 0)</code> với hệ số nhỏ hơn (ví dụ <code>0.45</code>).
+            </p>
+            <div class="code-note">
+                offset = (window.scrollY - sectionTop) * speed;
+            </div>
+        </div>
+    </section>
+
+    <!-- Vùng Parallax 2 -->
+    <section class="parallax-section">
+        <div class="parallax-bg second" data-speed="0.4"></div>
+        <div class="hero-content">
+            <span class="badge">Khung hình thứ 2</span>
+            <h1>Chiều Sâu Thị Sai Mượt Mà</h1>
+            <p>Sử dụng <code>requestAnimationFrame()</code> giúp tối ưu hiệu năng khi cập nhật vị trí ảnh nền theo sự kiện <code>scroll</code>.</p>
+        </div>
+    </section>
+
+    <!-- Nội dung cuối trang -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Hoàn thành Bài tập K7</h2>
+            <p>
+                Bạn có thể điều chỉnh thuộc tính <code>data-speed</code> trên thẻ <code>.parallax-bg</code> để thay đổi độ chênh lệch tốc độ giữa ảnh nền và nội dung.
+            </p>
+        </div>
+    </section>
+
+    <div class="scroll-indicator" id="scrollIndicator">ScrollY: 0px</div>
+
+    <script>
+        const parallaxLayers = document.querySelectorAll('.parallax-bg');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        let ticking = false;
+
+        function updateParallax() {
+            const scrollY = window.scrollY;
+            scrollIndicator.textContent = `ScrollY: ${Math.round(scrollY)}px`;
+
+            parallaxLayers.forEach((layer) => {
+                const section = layer.parentElement;
+                const speed = parseFloat(layer.dataset.speed) || 0.4;
+                const sectionTop = section.offsetTop;
+                const yOffset = (scrollY - sectionTop) * speed;
+
+                layer.style.transform = `translate3d(0, ${yOffset}px, 0)`;
+            });
+
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+
+        updateParallax();
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập K4: Phân Trang Danh Sách</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-color: #64748b;
+            --border-color: #e2e8f0;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --item-bg: #f8fafc;
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 560px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            margin-bottom: 6px;
+        }
+
+        .info {
+            color: var(--muted-color);
+            font-size: 0.95rem;
+        }
+
+        .item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .item-list li {
+            padding: 10px 14px;
+            background-color: var(--item-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-index {
+            font-size: 0.82rem;
+            color: var(--muted-color);
+            font-family: Consolas, Monaco, monospace;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .page-btn {
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .page-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .page-btn.active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="header">
+            <span class="badge">Bài tập K4</span>
+            <h1>Phân Trang Danh Sách</h1>
+            <p class="info" id="pageInfo">Trang 1 / 5 — Hiển thị mục 1 - 10 trong tổng số 50 mục</p>
+        </div>
+
+        <ul class="item-list" id="itemList"></ul>
+
+        <nav class="pagination" id="pagination" aria-label="Phân trang"></nav>
+    </main>
+
+    <script>
+        const TOTAL_ITEMS = 50;
+        const ITEMS_PER_PAGE = 10;
+        const items = Array.from({ length: TOTAL_ITEMS }, (_, index) => ({
+            id: index + 1,
+            title: `Mục số ${index + 1}`
+        }));
+
+        let currentPage = 1;
+        const totalPages = Math.ceil(items.length / ITEMS_PER_PAGE);
+
+        const itemListEl = document.getElementById('itemList');
+        const paginationEl = document.getElementById('pagination');
+        const pageInfoEl = document.getElementById('pageInfo');
+
+        function renderPage(page) {
+            currentPage = page;
+            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+            const endIndex = startIndex + ITEMS_PER_PAGE;
+            const pageItems = items.slice(startIndex, endIndex);
+
+            itemListEl.innerHTML = '';
+            pageItems.forEach((item) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${item.title}</span>
+                    <span class="item-index">#${String(item.id).padStart(2, '0')}</span>
+                `;
+                itemListEl.appendChild(li);
+            });
+
+            pageInfoEl.textContent = `Trang ${currentPage} / ${totalPages} — Hiển thị mục ${startIndex + 1} - ${Math.min(endIndex, items.length)} trong tổng số ${items.length} mục`;
+            renderPaginationButtons();
+        }
+
+        function renderPaginationButtons() {
+            paginationEl.innerHTML = '';
+
+            for (let i = 1; i <= totalPages; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `page-btn${i === currentPage ? ' active' : ''}`;
+                btn.textContent = i;
+                btn.addEventListener('click', () => renderPage(i));
+                paginationEl.appendChild(btn);
+            }
+        }
+
+        renderPage(1);
+    </script>
+</body>
+</html>
